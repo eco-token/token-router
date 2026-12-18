@@ -1,0 +1,34 @@
+{
+  "name": "eco-token",
+  "version": "0.0.0",
+  "private": true,
+  "description": "AI agents that don't cost the earth 🌍 Open-source token optimization for leaner, greener LLM apps.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "dev": "npm run dev --workspace=packages/mcp-server & npm run dev --workspace=packages/dashboard",
+    "clean": "find . -name 'dist' -type d -not -path '*/node_modules/*' | xargs rm -rf"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eco-token/token-router.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.0.0",
+    "eslint": "^9.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "prettier": "^3.4.0"
+  }
+}

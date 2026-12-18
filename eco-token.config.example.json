@@ -1,0 +1,38 @@
+{
+  "_comment": "eco-token config — copy this to eco-token.config.json or ~/.eco-token/config.json",
+
+  "provider": "anthropic",
+
+  "_comment_apiKey": "Use an env var reference like ${ANTHROPIC_API_KEY} or paste your key directly",
+  "apiKey": "${ANTHROPIC_API_KEY}",
+
+  "thresholds": {
+    "_comment": "Complexity scores below 'small' → small model. Below 'medium' → medium. Above → large.",
+    "small": 0.35,
+    "medium": 0.65
+  },
+
+  "_comment_models": "Optional: override default model names per tier",
+  "models": {
+    "small":  "claude-haiku-4-5-20251001",
+    "medium": "claude-sonnet-4-6",
+    "large":  "claude-opus-4-6"
+  },
+
+  "fallback": {
+    "escalateOnError": true,
+    "escalateOnTimeoutMs": 10000,
+    "maxEscalations": 2
+  },
+
+  "dashboard": {
+    "enabled": true,
+    "port": 3456,
+    "host": "localhost"
+  },
+
+  "metrics": {
+    "persist": true,
+    "retentionDays": 30
+  }
+}
